@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Nieuws Context met Claude",
+  "version": "1.0.0",
+  "description": "Krijg diepgaande context over nieuwsonderwerpen via Claude AI",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.anthropic.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.nos.nl/*",
+        "*://*.nu.nl/*",
+        "*://*.rtlnieuws.nl/*",
+        "*://*.ad.nl/*",
+        "*://*.telegraaf.nl/*",
+        "*://*.volkskrant.nl/*",
+        "*://*.nrc.nl/*",
+        "*://*.trouw.nl/*",
+        "*://*.parool.nl/*",
+        "*://*.fd.nl/*",
+        "*://*.bbc.com/*",
+        "*://*.bbc.co.uk/*",
+        "*://*.theguardian.com/*",
+        "*://*.nytimes.com/*",
+        "*://*.reuters.com/*",
+        "*://*.cnn.com/*",
+        "*://*.nieuwsblad.be/*",
+        "*://*.standaard.be/*",
+        "*://*.hln.be/*",
+        "*://*.vrt.be/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
