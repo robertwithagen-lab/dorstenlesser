@@ -9,6 +9,8 @@ data/*.json
 data/*.csv
 *.json
 !package.json
+!manifest.json
+!**/manifest.json
 
 # IDE
 .vscode/
